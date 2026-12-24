@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mobek36-pixel.github.io/aivecture-pilote/sitemap.xml
