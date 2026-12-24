@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combien vous coûte un devis qui attend ? — AIVECTURE</title>
+<meta name="description" content="Calculez le coût annuel des demandes qui attendent chez vous. Calculateur gratuit, 30 secondes.">
+<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b0f19;color:#e8eefc}
+.w{max-width:720px;margin:0 auto;padding:32px 20px}h1{font-size:36px;line-height:1.1;margin:24px 0 8px}
+label{display:block;margin:16px 0 4px;font-size:14px;color:#94a3c4}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2a3754;background:#121a2b;color:#e8eefc;font-size:18px}
+.out{margin:26px 0;padding:22px;border-radius:14px;background:#121a2b;border:1px solid #1e2942}
+.out b{font-size:38px;color:#3ddc97;display:block}
+a.cta{display:inline-block;margin-top:8px;padding:16px 24px;border-radius:12px;background:#3ddc97;color:#062;font-weight:800;text-decoration:none}
+small{color:#94a3c4}</style></head>
+<body><div class="w">
+<h1>Combien vous coûte un devis qui attend&nbsp;?</h1>
+<p><small>30 secondes. Aucune donnée envoyée : tout reste dans votre navigateur.</small></p>
+<label>Demandes de devis reçues par semaine</label><input id="d" type="number" value="15" min="0">
+<label>Part qui arrive le soir ou le week-end (%)</label><input id="p" type="number" value="30" min="0" max="100">
+<label>Valeur moyenne d'un devis ($)</label><input id="v" type="number" value="4000" min="0">
+<label>Taux de perte estimé de ces demandes (%)</label><input id="t" type="number" value="30" min="0" max="100">
+<div class="out"><small>Coût annuel estimé de l'attente</small><b id="r">—</b><small id="x"></small></div>
+<a class="cta" href="https://mobek36-pixel.github.io/aivecture-pilote/">Voir le pilote de 14 jours — gratuit</a>
+<p style="margin-top:36px"><small>AIVECTURE — Montréal · contact@aivecture.com · +1 438-951-9108</small></p>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};function c(){var d=+$('d').value||0,p=(+$('p').value||0)/100,v=+$('v').value||0,t=(+$('t').value||0)/100;var a=d*52*p*v*t;var r=$('r');r.textContent=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(a);$('x').textContent=a>0?('soit '+(Math.round(d*52*p*10)/10)+' demandes par an hors heures d\'ouverture, dont '+Math.round(p*100)+' % en soirée ou fin de semaine.'):'Entrez vos chiffres.';}
+['d','p','v','t'].forEach(function(i){$(i).oninput=c});c();
+</script></body></html>
